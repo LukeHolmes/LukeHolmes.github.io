@@ -11,12 +11,14 @@
 <meta property="og:description" content="Computer system validation, automation, and the tools I build along the way. Projects include GXPLearn, SplitStitch, and Gutterbones 1977.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://coldforge.tech">
+<!-- TODO(Luke): confirm og:image URL for Gutterbones 1977 portfolio/social preview -->
 <meta property="og:image" content="https://raw.githubusercontent.com/LukeHolmes/Dices-and-Devices/main/gutterbones-screenshot.jpg">
 
 <!-- Twitter / X card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Coldforge — Luke Holmes">
 <meta name="twitter:description" content="Computer system validation, automation, and the tools I build along the way.">
+<!-- TODO(Luke): confirm twitter:image URL for Gutterbones 1977 (currently same as og:image) -->
 <meta name="twitter:image" content="https://raw.githubusercontent.com/LukeHolmes/Dices-and-Devices/main/gutterbones-screenshot.jpg">
 
 <!-- Favicon — bracket C mark -->
@@ -186,6 +188,7 @@
     overflow: hidden;
     transition: border-color 0.2s, box-shadow 0.2s;
   }
+  .pcard[hidden] { display: none !important; }
   .pcard:hover {
     border-color: var(--ink-faint);
     box-shadow: 0 4px 20px rgba(0,0,0,0.06);
@@ -402,7 +405,7 @@
       <div class="pcard-body">
         <span class="pcard-num">01 — Validation &amp; training</span>
         <h2 class="pcard-title">GXPLearn.io</h2>
-        <p class="pcard-desc">Independent simulation-based training platform for GxP, CSV, and CSA in regulated pharma and medtech. Evolved from the earlier CSASim concept into a broader guided curriculum with free foundations, paid professional modules, and team licensing.</p>
+        <p class="pcard-desc">Independent simulation-based GxP training platform in public beta: 23 guided modules, free foundation paths (Modules 01–03 after sign-in), hands-on simulation labs, limited launch pricing on the professional curriculum, and public validation guides on lifecycle planning, engineer training paths, and GAMP&nbsp;5 categories.</p>
         <div class="pcard-tags">
           <span class="tag">GxP</span><span class="tag">CSV</span><span class="tag">CSA</span><span class="tag">Validation</span><span class="tag">Simulation</span>
         </div>
@@ -438,12 +441,13 @@
       <div class="pcard-body">
         <span class="pcard-num">03 — Creative engineering</span>
         <h2 class="pcard-title">Gutterbones 1977</h2>
-        <p class="pcard-desc">A browser-native 1970s crime-noir dice roguelike. Yahtzee mechanics rebuilt as an underworld engine with unlockable personas, shop economy, boss modifiers, and procedural Web Audio.</p>
+        <p class="pcard-desc">Single-file browser dice roguelike set in a 1970s crime-noir underworld: Yahtzee-style scoring rebuilt with contraband carved faces, Back Alley shop economy, Safehouse metaprogression, boss rule changes, and procedural Web Audio — MIT-licensed and playable without a build step.</p>
         <div class="pcard-tags">
           <span class="tag">React</span><span class="tag">Tailwind</span><span class="tag">Game Systems</span><span class="tag">Web Audio</span>
         </div>
       </div>
       <div class="pcard-footer">
+        <!-- TODO(Luke): confirm canonical public play URL hostname for Gutterbones 1977 (portfolio currently uses auditrelease.vercel.app). -->
         <a class="btn-live" href="https://auditrelease.vercel.app/" target="_blank" rel="noopener">Play now ↗</a>
         <a class="btn-github" href="https://github.com/LukeHolmes/Dices-and-Devices" target="_blank" rel="noopener">GitHub</a>
       </div>
@@ -522,6 +526,16 @@
       </div>
     </div>
 
+  </div>
+
+  <!-- STAGED: publish only after v0.5 is tagged on GitHub and Luke approves. Not visible to visitors. -->
+  <div class="pcard" hidden aria-hidden="true" data-staged="airlock-v0.5">
+    <div class="pcard-body">
+      <span class="pcard-num">06 — Desktop tooling (staged)</span>
+      <h2 class="pcard-title">airlock v0.5</h2>
+      <p class="pcard-desc">TODO(Luke): Draft v0.5 portfolio copy — public CHANGELOG.md on LukeHolmes/airlock main stops at v0.4.1; no v0.5 release notes yet. README security copy on main mentions future "static checks (v0.5+)" indicators alongside offline static triage already described for the product; confirm scope before publish.</p>
+      <p class="pcard-desc">TODO(Luke): real v0.5 active-session screenshot from Airlock Dev — no mock images.</p>
+    </div>
   </div>
 
   <!-- Contact -->
