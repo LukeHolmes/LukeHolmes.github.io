@@ -339,7 +339,8 @@
   }
   .footer-link {
     color: var(--ink);
-    text-decoration: none;
+    text-decoration: underline;
+    text-underline-offset: 2px;
     transition: color 0.15s;
   }
   .footer-link:hover { color: var(--ink-muted); }
@@ -362,14 +363,18 @@
   .projects-grid { animation: fadeUp 0.4s 0.13s ease both; }
   .contact { animation: fadeUp 0.4s 0.2s ease both; }
   footer { animation: fadeUp 0.4s 0.22s ease both; }
+  .skip-link { position: absolute; left: 0.5rem; top: -3rem; z-index: 100; padding: 0.5rem 0.75rem; background: var(--ink); color: var(--bg); font-family: 'DM Mono', monospace; font-size: 0.75rem; text-decoration: none; }
+  .skip-link:focus { top: 0.5rem; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="wrap">
 
   <!-- Nav -->
   <nav>
-    <a class="nav-logo" href="/" aria-label="Coldforge — home">
+    <a class="nav-logo" href="/" aria-label="Cold Forge home">
       <svg width="120" height="22" viewBox="0 0 120 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <!-- Bracket C mark -->
         <rect x="0" y="0" width="3" height="22" fill="currentColor"/>
@@ -386,6 +391,8 @@
       <button class="theme-toggle" id="toggle" aria-label="Toggle dark mode">☽ Dark</button>
     </div>
   </nav>
+
+  <main id="main">
 
   <!-- Hero -->
   <section class="hero">
@@ -584,6 +591,8 @@
       </a>
     </div>
   </section>
+
+  </main>
 
   <footer>
     <span class="footer-copy">© 2026 Coldforge</span>

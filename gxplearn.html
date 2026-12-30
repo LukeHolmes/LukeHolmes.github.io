@@ -24,7 +24,7 @@
     --bg: #FFFFFF;
     --ink: #0A0A0A;
     --ink-muted: #525252;
-    --ink-faint: #B0B0B0;
+    --ink-faint: #6B6B6B;
     --rule: #EBEBEB;
     --card-bg: #FFFFFF;
     --card-border: #E8E8E8;
@@ -659,7 +659,8 @@
 
   .footer-link {
     color: var(--ink-muted);
-    text-decoration: none;
+    text-decoration: underline;
+    text-underline-offset: 2px;
     transition: color 0.15s;
   }
   .footer-link:hover { color: var(--ink); }
@@ -739,12 +740,16 @@
       align-items: flex-start;
     }
   }
+  .skip-link { position: absolute; left: 0.5rem; top: -3rem; z-index: 100; padding: 0.5rem 0.75rem; background: var(--ink); color: var(--bg); font-family: 'DM Mono', monospace; font-size: 0.75rem; text-decoration: none; }
+  .skip-link:focus { top: 0.5rem; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="wrap">
   <nav>
-    <a class="nav-logo" href="/" aria-label="Coldforge - home">
+    <a class="nav-logo" href="/" aria-label="Cold Forge home">
       <svg width="120" height="22" viewBox="0 0 120 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <rect x="0" y="0" width="3" height="22" fill="currentColor"/>
         <rect x="0" y="0" width="13" height="3" fill="currentColor"/>
@@ -761,7 +766,7 @@
     </div>
   </nav>
 
-  <main>
+  <main id="main">
     <a class="back-link" href="/">← Back to featured projects</a>
 
     <section class="hero">
@@ -961,7 +966,6 @@
         <a class="btn-secondary" href="/">Back to Coldforge</a>
       </div>
     </section>
-  </main>
 
   <section class="contact" id="contact">
     <div>
@@ -983,6 +987,8 @@
       </a>
     </div>
   </section>
+
+  </main>
 
   <footer>
     <span class="footer-copy">© 2026 Coldforge</span>

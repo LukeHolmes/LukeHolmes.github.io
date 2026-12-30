@@ -177,7 +177,7 @@
         <!-- Fault Injection Selector -->
         <div class="flex items-center gap-1 bg-slate-950/90 border border-slate-800 rounded px-2 py-1 text-xs">
           <i class="fa-solid fa-bolt text-amber-400 text-[11px]"></i>
-          <select id="fault-select" onchange="window.simApp.handleFaultDropdownChange(this.value)" class="bg-transparent font-mono text-[11px] text-slate-200 focus:outline-none cursor-pointer">
+          <select id="fault-select" aria-label="Fault injection scenario" onchange="window.simApp.handleFaultDropdownChange(this.value)" class="bg-transparent font-mono text-[11px] text-slate-200 focus:outline-none cursor-pointer">
             <option value="NORMAL" class="bg-slate-900 text-emerald-300">Normal / Clear Faults</option>
             <option value="TV101_STUCK" class="bg-slate-900 text-amber-300">Trip Cooling Jacket Valve TV-101 Stuck</option>
             <option value="DO_BAD_INPUT" class="bg-slate-900 text-fuchsia-300">Inject DO Probe AIC-103 Bad_Input</option>
@@ -193,7 +193,7 @@
         <div class="flex items-center gap-1.5 bg-slate-950/90 border border-slate-800 rounded px-2 py-1 text-xs">
           <i class="fa-solid fa-user-shield text-cyan-400 text-[11px]"></i>
           <span class="text-slate-400 text-[11px] hidden sm:inline">Role:</span>
-          <select id="role-select" onchange="window.simApp.setRole(this.value)" class="bg-transparent font-mono text-[11px] font-semibold text-cyan-300 focus:outline-none cursor-pointer">
+          <select id="role-select" aria-label="Active role" onchange="window.simApp.setRole(this.value)" class="bg-transparent font-mono text-[11px] font-semibold text-cyan-300 focus:outline-none cursor-pointer">
             <option value="Operator" class="bg-slate-900 text-slate-200">Operator (Level 1)</option>
             <option value="Supervisor" class="bg-slate-900 text-amber-300">Supervisor (Level 2)</option>
             <option value="Automation / CSV Eng" selected class="bg-slate-900 text-cyan-300">Automation / CSV Eng (Level 3)</option>
@@ -594,7 +594,7 @@
               <span class="text-slate-400">SP (Setpoint Target)</span>
               <div class="flex items-center gap-1.5">
                 <button onclick="window.simApp.nudgeSetpoint(-1)" class="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 rounded text-slate-200">-1</button>
-                <input id="fp-sp-input" type="number" step="0.5" class="w-20 bg-slate-950 border border-slate-700 rounded px-2 py-0.5 text-right text-cyan-300 font-bold focus:outline-none focus:border-cyan-400" value="25.0" />
+                <input id="fp-sp-input" type="number" aria-label="Setpoint target" step="0.5" class="w-20 bg-slate-950 border border-slate-700 rounded px-2 py-0.5 text-right text-cyan-300 font-bold focus:outline-none focus:border-cyan-400" value="25.0" />
                 <button onclick="window.simApp.nudgeSetpoint(1)" class="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 rounded text-slate-200">+1</button>
                 <button onclick="window.simApp.applySetpointInput()" class="px-2 py-0.5 bg-cyan-600 hover:bg-cyan-500 text-white font-semibold rounded">Set</button>
               </div>
@@ -613,7 +613,7 @@
                 <span id="fp-out-lock-hint" class="text-[10px] text-slate-500">(Switch to MAN to drive)</span>
               </div>
             </div>
-            <input id="fp-out-slider" type="range" min="0" max="100" step="1" disabled
+            <input id="fp-out-slider" type="range" aria-label="Manual actuator output percent" min="0" max="100" step="1" disabled
                    oninput="window.simApp.setManualOutput(this.value)"
                    class="w-full accent-amber-400 cursor-pointer disabled:opacity-40" />
             <div class="flex justify-between text-[10px] font-mono text-slate-500 mt-0.5">

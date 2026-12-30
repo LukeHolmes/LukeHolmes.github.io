@@ -261,7 +261,8 @@
   .footer-right { text-align: right; justify-self: end; }
   .footer-link {
     color: var(--ink);
-    text-decoration: none;
+    text-decoration: underline;
+    text-underline-offset: 2px;
     transition: color 0.15s;
   }
   .footer-link:hover { color: var(--ink-muted); }
@@ -280,12 +281,16 @@
     footer { grid-template-columns: 1fr; }
     .footer-right { text-align: left; justify-self: start; }
   }
+  .skip-link { position: absolute; left: 0.5rem; top: -3rem; z-index: 100; padding: 0.5rem 0.75rem; background: var(--ink); color: var(--bg); font-family: 'DM Mono', monospace; font-size: 0.75rem; text-decoration: none; }
+  .skip-link:focus { top: 0.5rem; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="wrap">
   <nav>
-    <a class="nav-logo" href="/" aria-label="Coldforge - home">
+    <a class="nav-logo" href="/" aria-label="Cold Forge home">
       <svg width="120" height="22" viewBox="0 0 120 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <rect x="0" y="0" width="3" height="22" fill="currentColor"/>
         <rect x="0" y="0" width="13" height="3" fill="currentColor"/>
@@ -301,7 +306,7 @@
     </div>
   </nav>
 
-  <main>
+  <main id="main" aria-label="Bioreactor facility simulation overview">
     <a class="back-link" href="/#projects">← Back to projects</a>
 
     <section class="hero">
@@ -318,7 +323,6 @@
       </div>
       <iframe src="/sim/deltav-brx-101.html" title="Bioreactor facility simulation workstation" loading="lazy" allow="clipboard-write"></iframe>
     </section>
-  </main>
 
   <section class="contact" id="contact">
     <div>
@@ -340,6 +344,8 @@
       </a>
     </div>
   </section>
+
+  </main>
 
   <footer>
     <span class="footer-copy">© 2026 Coldforge</span>
