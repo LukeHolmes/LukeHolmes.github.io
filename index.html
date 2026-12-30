@@ -497,6 +497,21 @@
         <span class="pcard-num">06 — Desktop tooling</span>
         <h2 class="pcard-title">airlock</h2>
         <p class="pcard-desc">Sandboxed browser desktop app: an Electron shell that runs the browser inside a Docker container and streams it back over KasmVNC, keeping browsing isolated from the host. v0.4.1 provides unsigned installers for Linux (AppImage), macOS (arm64 DMG), and Windows, and adds automatic cleanup of stale and leftover Airlock-managed containers; Docker Desktop or Engine is required for sessions.</p>
+        <ul class="pcard-desc" aria-label="Airlock updates" style="flex: none; margin: 0; padding-left: 1.2rem;">
+            <li><strong>Coming soon:</strong> A fix for black screens in headless sandboxed sessions.</li>
+            <li><strong>Coming soon:</strong> A dismissible storage warning below the header, keeping receipt verification and public-key export controls unobstructed.</li>
+            <li><strong>Coming soon:</strong> File sessions on separate internal networks that block outbound network access.</li>
+            <li><strong>Coming soon:</strong> Security, threat-model and troubleshooting documentation.</li>
+        </ul>
+
+        <details class="pcard-desc" style="flex: none;">
+          <summary style="cursor: pointer;">View demo of upcoming Airlock changes</summary>
+          <figure style="margin: 0.6rem 0 0;">
+            <img id="airlock-demo" data-gif="assets/airlock-demo.gif" src="assets/airlock-demo-poster.webp" alt="Screenshot of Airlock in development showing a PDF open in a sandboxed session with analysis and export controls in the side panel" width="960" height="597" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto;">
+            <figcaption style="margin-top: 0.4rem;">Coming soon: development preview. The current release is v0.4.1.</figcaption>
+            <button id="airlock-demo-toggle" type="button" class="btn-github" style="margin-top: 0.6rem; cursor: pointer; background: transparent; border: 1px solid currentColor; border-radius: 2px; padding: 6px 12px; font-family: inherit;">Play demo</button>
+          </figure>
+        </details>
         <div class="pcard-tags">
           <span class="tag">Electron</span><span class="tag">Docker</span><span class="tag">KasmVNC</span><span class="tag">Sandboxing</span>
         </div>
@@ -516,6 +531,15 @@
         <h2 class="pcard-title">SnapFlow</h2>
         <p class="pcard-desc">Local-first screen-capture app: capture, context, deliver. Region and window capture, on-device OCR, SQLite full-text search history, local PII detection, and output presets, with a Node backend for sync. In active development.</p>
         <p class="pcard-desc">The web preview is a very early UI demo with sample data only (no real capture or OCR). The desktop app has the real features.</p>
+        <ul class="pcard-desc" aria-label="SnapFlow updates" style="flex: none; margin: 0; padding-left: 1.2rem;">
+            <li><strong>Coming soon:</strong> Review detected sensitive areas before redacting, remove or restore them, and draw your own redaction areas.</li>
+            <li><strong>Coming soon:</strong> Guided scrolling capture that aligns frames more precisely, skips repeated frames, and avoids duplicating fixed headers and footers.</li>
+            <li><strong>Coming soon:</strong> Start a 2, 5 or 10 second delayed full-screen capture from the system tray and cancel it during the countdown.</li>
+            <li><strong>Coming soon:</strong> If a selected window or display is no longer available, SnapFlow stops and shows an error instead of capturing another screen.</li>
+            <li><strong>Coming soon:</strong> Use the keyboard in the colour picker and copy recent colours as HEX, RGB or HSL.</li>
+            <li><strong>Coming soon:</strong> Filter History by words in any order, and see each matching term highlighted in Search Library results, with snippets centred on the match.</li>
+            <li><strong>Coming soon:</strong> Improved offline auto-tagging that better distinguishes code from ordinary English.</li>
+        </ul>
         <div class="pcard-tags">
           <span class="tag">Electron</span><span class="tag">TypeScript</span><span class="tag">SQLite FTS5</span><span class="tag">OCR</span><span class="tag">In development</span>
         </div>
@@ -581,6 +605,23 @@
     toggle.textContent = next === 'dark' ? '☀ Light' : '☽ Dark';
     localStorage.setItem('theme', next);
   });
+  const airlockDemo = document.getElementById('airlock-demo');
+  const airlockDemoToggle = document.getElementById('airlock-demo-toggle');
+  if (airlockDemo && airlockDemoToggle) {
+    const posterSrc = airlockDemo.getAttribute('src');
+    const posterAlt = airlockDemo.getAttribute('alt');
+    const updateAirlockDemo = (play) => {
+      airlockDemo.setAttribute('src', play ? airlockDemo.dataset.gif : posterSrc);
+      airlockDemo.setAttribute('alt', play ? 'Animated Airlock development demo: home screen, opening a PDF in a sandboxed session, session controls, and session analysis' : posterAlt);
+      airlockDemoToggle.textContent = play ? 'Stop demo' : 'Play demo';
+    };
+    airlockDemoToggle.addEventListener('click', () => {
+      updateAirlockDemo(airlockDemo.getAttribute('src') === posterSrc);
+    });
+    airlockDemo.closest('details').addEventListener('toggle', (event) => {
+      if (!event.currentTarget.open) updateAirlockDemo(false);
+    });
+  }
 </script>
 <script data-goatcounter="https://coldforge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
